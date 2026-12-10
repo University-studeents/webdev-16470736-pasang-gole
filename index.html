@@ -1,60 +1,171 @@
-
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <meta name="description" content="Community Wellbeing Hub - Connecting people with local health, wellbeing and community services.">
-
-    <title>Community Wellbeing Hub</title>
-
-    <link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Community Wellbeing Hub — Free local support in Bristol and Bath</title>
+  <meta name="description" content="Community Wellbeing Hub: free, confidential local support for health and wellbeing in Bristol and Bath. Find a service, join an activity, or book a place.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b4f42'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Arial,sans-serif' font-size='16' font-weight='bold' fill='white'%3EC%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/styles.css">
 </head>
-
 <body>
+  <!-- Skip link first in the body: keyboard users can jump straight to
+       the main content instead of tabbing through the navigation. -->
+  <a class="skip-link" href="#main">Skip to main content</a>
 
-    <header class="header">
-        <nav class="navbar" aria-level="main navigation">
+  <header class="site-header">
+    <div class="container">
+      <a class="site-logo" href="index.html">Community Wellbeing Hub</a>
+      <!-- "Get support" is always visible in the header: for Ahmed, the
+           next action must never be hidden behind a menu or a search. -->
+      <a class="btn-support" href="contact.html">Get support</a>
+      <button type="button" class="menu-button" id="menu-button" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+      <nav class="primary-nav" id="primary-nav" aria-label="Primary" hidden>
+        <ul>
+          <li><a href="index.html" aria-current="page">Home</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="events.html">Events</a></li>
+          <li><a href="booking.html">Book a place</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="news.html">News</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
 
-            <!--website logo-->
-            <a href="#home" class="logo">
-                Community <span>Hub.</span>
+  <main id="main">
+    <div class="container">
+      <h1>Community Wellbeing Hub</h1>
+      <p class="lead">Real local support for your health and wellbeing in Bristol and Bath — free and low-cost services for people of all ages, with the phone numbers to reach them directly.</p>
+
+      <!-- Need-based entry points.
+           WHY (cognitive load + information scent): users arrive with a
+           need ("I need to talk to someone"), not a service name. Three
+           large, plain-language choices route them in one tap, and each
+           carries a line of reassurance so the first click feels safe.
+           The ?need= links pre-filter the Service Directory on arrival. -->
+      <section aria-labelledby="start-heading">
+        <h2 id="start-heading">How can we help?</h2>
+        <ul class="card-grid three-col">
+          <li class="card entry-card">
+            <a href="services.html?need=mental-health">
+              <h3>I need to talk to someone</h3>
+              <p>Support for stress, anxiety and low mood.</p>
+              <p class="reassurance">Free and confidential — no referral needed.</p>
             </a>
+          </li>
+          <li class="card entry-card">
+            <a href="services.html?need=family">
+              <h3>Support for my family</h3>
+              <p>Practical help for parents, carers and families.</p>
+              <p class="reassurance">Free and confidential — for families with children of any age.</p>
+            </a>
+          </li>
+          <li class="card entry-card">
+            <a href="events.html">
+              <h3>Find an activity near me</h3>
+              <p>Walks, yoga, groups and events in Bristol and Bath.</p>
+              <p class="reassurance">Most activities are free — just turn up or book a place.</p>
+            </a>
+          </li>
+        </ul>
+        <p class="small section-note">Need support in another language or BSL? <a href="services.html?q=interpreter">View services with interpreter support</a>.</p>
+      </section>
 
-            <!--Mobile Menu Button-->
-            <button class="menu-toggle" id="menu-toggle" aria-level="Open Navigation Bar" aria-expanded="false" aria-controls="nav-links">
+      <!-- Search is offered, but it is NOT the only route: the cards
+           above work without typing anything (Ahmed's route), while
+           Sarah can jump straight to a keyword (her shortcut). -->
+      <section class="card" aria-labelledby="search-heading">
+        <h2 id="search-heading">Search services</h2>
+        <form id="home-search-form" action="services.html" method="get">
+          <label for="home-search">Search services</label>
+          <p class="hint">For example, try “anxiety”, “yoga” or “money advice”.</p>
+          <input type="search" id="home-search" name="q" placeholder="Type a word, for example anxiety">
+          <p><button class="btn" type="submit">Search services</button></p>
+        </form>
+      </section>
 
-                <span></span>
-                <span></span>
-                <span></span>
+      <!-- Highlighted services: three cards, each linking to the
+           directory where the full list (with filters) lives. -->
+      <section aria-labelledby="highlighted-heading">
+        <h2 id="highlighted-heading">Highlighted services</h2>
+        <ul class="card-grid three-col">
+          <li class="card">
+            <h3>Bath Mind Counselling</h3>
+            <p><span class="tag">Mental health</span> <span class="tag">Bath</span></p>
+            <p>One-to-one counselling for adults aged 16 and over. A contribution of £10–£50 a week, depending on income.</p>
+            <p><a href="services.html?need=mental-health">Find mental health support</a></p>
+          </li>
+          <li class="card">
+            <h3>Talking Money</h3>
+            <p><span class="tag">Money and benefits</span> <span class="tag">Bristol</span></p>
+            <p>Free, independent advice on debt, bills and benefits. Advice line open Tuesdays 10am–12pm; free interpreting service.</p>
+            <p><a href="services.html?need=money">Find money advice</a></p>
+          </li>
+          <li class="card">
+            <h3>Age UK Bath Social Groups</h3>
+            <p><span class="tag">Older people</span> <span class="tag">Bath</span></p>
+            <p>Weekly social groups with activities, transport and lunch. £52 a session; free taster.</p>
+            <p><a href="services.html?need=older-people">Find support for older people</a></p>
+          </li>
+        </ul>
+      </section>
 
-            </button>
+      <section aria-labelledby="coming-up-heading">
+        <h2 id="coming-up-heading">Coming up</h2>
+        <ul class="card-grid three-col">
+          <li class="card">
+            <h3>Age UK Bath Social Group</h3>
+            <p class="meta">Mon 7 Dec 2026, 10:00am–2:00pm · St Michaels Centre, Bath</p>
+            <p>Weekly social group for older people — lunch, activities and good company.</p>
+            <p><a href="booking.html?event=e1">Book Age UK Bath Social Group</a></p>
+          </li>
+          <li class="card">
+            <h3>St George Park Stroll</h3>
+            <p class="meta">Tue 8 Dec 2026, 10:30am · Beehive Centre, St George, Bristol</p>
+            <p>A short, gentle 30-minute stroll — easy ground, steady pace, all welcome.</p>
+            <p><a href="events.html#event-e3">View St George Park Stroll details</a></p>
+          </li>
+          <li class="card">
+            <h3>Bathscape Wellbeing Walk</h3>
+            <p class="meta">Thu 17 Dec 2026, 11:00am–12:00pm · Monksdale Road Allotments, Bath</p>
+            <p>A gentle weekly walk with Bath Mind through Bath’s green spaces.</p>
+            <p><a href="events.html#event-e7">View Bathscape Wellbeing Walk details</a></p>
+          </li>
+        </ul>
+        <p class="section-actions"><a class="btn btn-secondary" href="events.html">See all 8 events and activities</a></p>
+      </section>
 
-            <!--Navigation Links-->
-            <ul class="nav-links" id="nav-links">
+      <section aria-labelledby="news-heading">
+        <h2 id="news-heading">Latest news</h2>
+        <ul class="card-grid">
+          <li class="card">
+            <h3>Bath Mind’s Big Give Christmas Challenge</h3>
+            <p class="meta">3 Dec 2026 · Services</p>
+            <p>Donations to Bath Mind’s counselling service are doubled from 1 to 8 December.</p>
+            <p><a href="news.html#story-n1">Read “Bath Mind’s Big Give Christmas Challenge”</a></p>
+          </li>
+          <li class="card">
+            <h3>Oasis Bath launches new advice cafés</h3>
+            <p class="meta">29 Oct 2026 · Events</p>
+            <p>Monthly advice cafés bring local support organisations together at Oasis Church Bath.</p>
+            <p><a href="news.html#story-n3">Read “Oasis Bath launches new advice cafés”</a></p>
+          </li>
+        </ul>
+        <p class="section-actions"><a class="btn btn-secondary" href="news.html">See all 6 news and stories</a></p>
+      </section>
+    </div>
+  </main>
 
-                <li><a href="#home">Home</a></li>
-                <li><a href="#services">Services</a></li>
-                <li><a href="#events">Events</a></li>
-                <li><a href="#news">News</a></li>
-                <li><a href="#contact">Contacts</a></li>
-            </ul>
+  <footer class="site-footer">
+    <div class="container">
+      <p><strong>Community Wellbeing Hub</strong> — local support in Bristol and Bath.</p>
+      <p>Every service listed here is a real local organisation. Phone numbers and opening times are theirs — contact them directly.</p>
+      <p><a href="contact.html">Contact us</a> · <a href="services.html">Find a service</a> · <a href="events.html">Events</a></p>
+      <p class="small">Student project — Coventry University, module 505IT</p>
+    </div>
+  </footer>
 
-        </nav>
-        
-    </header>
-
-    <main>
-
-    </main>
-
-    <footer>
-
-    </footer>
-
-    <script src="script.js"></script>
-
+  <script src="js/app.js"></script>
 </body>
 </html>

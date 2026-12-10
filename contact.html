@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact us — Community Wellbeing Hub</title>
+  <meta name="description" content="Contact the Community Wellbeing Hub in Bristol and Bath — send a message, or contact a listed service directly. Urgent help: call 999, or Samaritans on 116 123.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b4f42'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Arial,sans-serif' font-size='16' font-weight='bold' fill='white'%3EC%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="site-logo" href="index.html">Community Wellbeing Hub</a>
+      <a class="btn-support" href="contact.html">Get support</a>
+      <button type="button" class="menu-button" id="menu-button" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+      <nav class="primary-nav" id="primary-nav" aria-label="Primary" hidden>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="events.html">Events</a></li>
+          <li><a href="booking.html">Book a place</a></li>
+          <li><a href="contact.html" aria-current="page">Contact</a></li>
+          <li><a href="news.html">News</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <h1>Contact us</h1>
+      <p class="lead">We are here to help you find the right support. Choose whichever way suits you best.</p>
+
+      <!-- Urgent help FIRST, before anything else.
+           WHY: a person in crisis must not have to scroll past forms
+           and addresses. The real helplines are named as real; the
+           Hub itself has no phone line, so the cards below point
+           people to the real services in the directory. -->
+      <section class="notice notice-urgent" aria-labelledby="urgent-heading">
+        <h2 id="urgent-heading">Urgent help</h2>
+        <p>If you or someone else is in immediate danger, call <strong><a href="tel:999">999</a></strong>.</p>
+        <p>If you need someone to talk to right now, call <strong>Samaritans on <a href="tel:116123">116 123</a></strong> (free, 24 hours) — a real national helpline.</p>
+      </section>
+
+      <section aria-labelledby="ways-heading">
+        <h2 id="ways-heading">Ways to reach the Hub</h2>
+        <p>The Hub itself has no phone line or office — it is a directory of real local services. To get help, contact a service directly, or send us a message using the form below.</p>
+        <ul class="card-grid">
+          <li class="card">
+            <h3>Call a service directly</h3>
+            <p>Every service in our directory lists its own real phone number. Find the service you need and call them directly — most are free.</p>
+            <p><a class="btn" href="services.html">Find a service</a></p>
+          </li>
+          <li class="card">
+            <h3>Live chat</h3>
+            <p>Monday to Friday, 9am to 5pm.</p>
+            <!-- Honest, not fake: the button reveals a message saying
+                 chat is not in this prototype, instead of opening a
+                 chat window that nobody answers. -->
+            <p><button type="button" class="btn btn-secondary" id="live-chat-button" aria-expanded="false" aria-controls="live-chat-message">Start live chat</button></p>
+            <p id="live-chat-message" hidden><strong>Live chat is not part of this prototype — please use the form below, or call one of the services in the directory.</strong></p>
+          </li>
+        </ul>
+        <div class="notice" role="note">
+          <p><strong>Language and BSL support:</strong> Talking Money offers a free interpreting service and Citizens Advice Bath &amp; North East Somerset offers BSL interpreters. <a href="services.html?q=interpreter">See services with interpreter support</a>.</p>
+        </div>
+      </section>
+
+      <section aria-labelledby="message-heading">
+        <h2 id="message-heading">Send us a message (non-urgent)</h2>
+        <p>Use this form for questions that are not urgent. This is a demonstration form — nothing is sent anywhere, so for real help please contact a service directly.</p>
+
+        <!-- Success message, shown after a valid submit; aria-live
+             announces it. The form is cleared at the same time. -->
+        <div class="notice notice-success" id="contact-success" aria-live="polite" hidden>
+          <h2>Thank you — your message has been received (demonstration only).</h2>
+          <p>Nothing was sent anywhere. For real help, please contact one of the services in the directory directly.</p>
+        </div>
+
+        <form id="contact-form" novalidate>
+          <div class="error-summary" id="contact-errors" hidden>
+            <h2>There is a problem</h2>
+            <ul></ul>
+          </div>
+
+          <div class="field">
+            <label for="contact-name">Your name (required)</label>
+            <input type="text" id="contact-name" name="contact-name" autocomplete="name">
+            <p class="field-error" id="contact-name-error"></p>
+          </div>
+
+          <div class="field">
+            <label for="contact-email">Email address (required)</label>
+            <input type="email" id="contact-email" name="contact-email" autocomplete="email" inputmode="email">
+            <p class="field-error" id="contact-email-error"></p>
+          </div>
+
+          <div class="field">
+            <label for="contact-topic">Topic</label>
+            <select id="contact-topic" name="contact-topic">
+              <option value="General question">General question</option>
+              <option value="A service">A service</option>
+              <option value="An event">An event</option>
+              <option value="Feedback">Feedback</option>
+              <option value="Something else">Something else</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="contact-message">Your message (required)</label>
+            <p class="hint">Please write at least a few words so we understand what you need.</p>
+            <textarea id="contact-message" name="contact-message"></textarea>
+            <p class="field-error" id="contact-message-error"></p>
+          </div>
+
+          <p><button class="btn" type="submit">Send message</button></p>
+          <p class="small">We will only use your details to reply to your message. This is a demonstration form — nothing is sent anywhere.</p>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p><strong>Community Wellbeing Hub</strong> — local support in Bristol and Bath.</p>
+      <p>Every service listed here is a real local organisation. Phone numbers and opening times are theirs — contact them directly.</p>
+      <p><a href="contact.html">Contact us</a> · <a href="services.html">Find a service</a> · <a href="events.html">Events</a></p>
+      <p class="small">Student project — Coventry University, module 505IT</p>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

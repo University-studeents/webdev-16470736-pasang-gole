@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Book a place — Community Wellbeing Hub</title>
+  <meta name="description" content="Book a place with a Community Wellbeing Hub service or event in Bristol or Bath. No account needed.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b4f42'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Arial,sans-serif' font-size='16' font-weight='bold' fill='white'%3EC%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="site-logo" href="index.html">Community Wellbeing Hub</a>
+      <a class="btn-support" href="contact.html">Get support</a>
+      <button type="button" class="menu-button" id="menu-button" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+      <nav class="primary-nav" id="primary-nav" aria-label="Primary" hidden>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="events.html">Events</a></li>
+          <li><a href="booking.html" aria-current="page">Book a place</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="news.html">News</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <h1>Book a place</h1>
+      <p class="lead">Book a service or an event in three short steps. You do not need an account.</p>
+
+      <!-- Honest demonstration notice, at the top, before any field.
+           WHY: Ahmed needs to trust that his details are not going
+           somewhere unexpected. Saying plainly that nothing is sent
+           removes that worry before he starts typing. -->
+      <div class="notice" role="note">
+        <p><strong>This is a demonstration booking.</strong> No real booking is made and no details are sent anywhere.</p>
+      </div>
+
+      <noscript>
+        <p class="notice"><strong>This booking form needs JavaScript.</strong> Please contact the service directly — phone numbers are listed in the <a href="services.html">service directory</a>.</p>
+      </noscript>
+
+      <!-- The wizard. All state lives in one JS object (bookingData),
+           so Back never loses an entry. -->
+      <form id="booking-wizard" novalidate>
+        <!-- Progress indicator.
+             WHY (Nielsen — visibility of system status): three short
+             steps feel manageable only if the user can see where they
+             are and how much is left. aria-current="step" says the
+             same thing to screen readers. -->
+        <ol class="wizard-steps" aria-label="Booking progress">
+          <li aria-current="step">1. Your details</li>
+          <li>2. Your booking</li>
+          <li>3. Confirm</li>
+        </ol>
+
+        <!-- STEP 1 — Your details -->
+        <section class="wizard-step" id="step-1" aria-labelledby="step-1-heading">
+          <h2 id="step-1-heading">Step 1: Your details</h2>
+          <div class="error-summary" id="step-1-errors" hidden>
+            <h2>There is a problem</h2>
+            <ul></ul>
+          </div>
+
+          <div class="field">
+            <label for="full-name">Full name (required)</label>
+            <input type="text" id="full-name" name="full-name" autocomplete="name">
+            <p class="field-error" id="full-name-error"></p>
+          </div>
+
+          <div class="field">
+            <label for="email">Email address</label>
+            <p class="hint">Optional — but we need either an email address or a phone number so we can confirm your booking.</p>
+            <input type="email" id="email" name="email" autocomplete="email" inputmode="email">
+            <p class="field-error" id="email-error"></p>
+          </div>
+
+          <div class="field">
+            <label for="phone">Phone number</label>
+            <p class="hint">Optional — but we need either a phone number or an email address so we can confirm your booking.</p>
+            <input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel">
+            <p class="field-error" id="phone-error"></p>
+          </div>
+
+          <fieldset class="fieldset">
+            <legend>How would you like us to contact you?</legend>
+            <div class="radio-row">
+              <input type="radio" id="contact-email" name="contact" value="Email" checked>
+              <label for="contact-email">Email</label>
+            </div>
+            <div class="radio-row">
+              <input type="radio" id="contact-phone" name="contact" value="Phone">
+              <label for="contact-phone">Phone</label>
+            </div>
+            <div class="radio-row">
+              <input type="radio" id="contact-either" name="contact" value="Either">
+              <label for="contact-either">Either</label>
+            </div>
+          </fieldset>
+
+          <div class="field">
+            <label for="access-notes">Anything we should know? (optional)</label>
+            <p class="hint">For example, access needs, or if you would like an interpreter.</p>
+            <textarea id="access-notes" name="access-notes"></textarea>
+          </div>
+
+          <div class="wizard-nav">
+            <button type="button" class="btn" id="to-step-2">Continue</button>
+          </div>
+        </section>
+
+        <!-- STEP 2 — Your booking -->
+        <section class="wizard-step" id="step-2" aria-labelledby="step-2-heading" hidden>
+          <h2 id="step-2-heading">Step 2: Your booking</h2>
+          <div class="error-summary" id="step-2-errors" hidden>
+            <h2>There is a problem</h2>
+            <ul></ul>
+          </div>
+
+          <div class="field">
+            <label for="booking-choice">What would you like to book? (required)</label>
+            <!-- Options are added by js/app.js (12 services + 2 bookable
+                 events). A first "Choose..." option stays in the HTML so
+                 the select is never silently pre-filled with a wrong
+                 choice — error prevention. -->
+            <select id="booking-choice" name="booking-choice">
+              <option value="">Choose a service or event</option>
+            </select>
+            <p class="hint" id="booking-event-note" hidden></p>
+            <p class="field-error" id="booking-choice-error"></p>
+          </div>
+
+          <div class="field">
+            <label for="booking-date">Preferred date (required)</label>
+            <!-- min is set by JavaScript to today; the hard-coded
+                 min="2026-12-05" is a fallback for no-JavaScript use. -->
+            <input type="date" id="booking-date" name="booking-date" min="2026-12-05">
+            <p class="field-error" id="booking-date-error"></p>
+          </div>
+
+          <div class="field">
+            <label for="booking-time">Preferred time (required)</label>
+            <select id="booking-time" name="booking-time">
+              <option value="">Choose a time</option>
+              <option value="Morning">Morning</option>
+              <option value="Afternoon">Afternoon</option>
+              <option value="Evening">Evening</option>
+            </select>
+            <p class="field-error" id="booking-time-error"></p>
+          </div>
+
+          <div class="field">
+            <label for="booking-places">Number of places</label>
+            <select id="booking-places" name="booking-places">
+              <option value="1">1 place</option>
+              <option value="2">2 places</option>
+              <option value="3">3 places</option>
+              <option value="4">4 places</option>
+            </select>
+          </div>
+
+          <div class="wizard-nav">
+            <button type="button" class="btn btn-secondary" id="back-to-step-1">Back</button>
+            <button type="button" class="btn" id="to-step-3">Continue</button>
+          </div>
+        </section>
+
+        <!-- STEP 3 — Confirm -->
+        <section class="wizard-step" id="step-3" aria-labelledby="step-3-heading" hidden>
+          <h2 id="step-3-heading">Step 3: Confirm your booking</h2>
+          <div class="error-summary" id="step-3-errors" hidden>
+            <h2>There is a problem</h2>
+            <ul></ul>
+          </div>
+          <p>Please check your details. Use the Edit buttons if anything needs changing — nothing you entered will be lost.</p>
+
+          <div class="card">
+            <div class="review-header">
+              <h3>Your details</h3>
+              <button type="button" class="btn btn-secondary btn-small" id="edit-step-1">Edit your details</button>
+            </div>
+            <dl class="review-list">
+              <dt>Name</dt>
+              <dd id="review-name"></dd>
+              <dt>Contact</dt>
+              <dd id="review-contact"></dd>
+              <dt>Anything we should know</dt>
+              <dd id="review-notes"></dd>
+            </dl>
+          </div>
+
+          <div class="card">
+            <div class="review-header">
+              <h3>Your booking</h3>
+              <button type="button" class="btn btn-secondary btn-small" id="edit-step-2">Edit your booking</button>
+            </div>
+            <dl class="review-list">
+              <dt>Booking</dt>
+              <dd id="review-booking"></dd>
+              <dt>When</dt>
+              <dd id="review-when"></dd>
+              <dt>Places</dt>
+              <dd id="review-places"></dd>
+            </dl>
+          </div>
+
+          <div class="field checkbox-row">
+            <input type="checkbox" id="demo-confirm" name="demo-confirm">
+            <label for="demo-confirm">I understand this is a demonstration booking</label>
+          </div>
+          <p class="field-error" id="demo-confirm-error"></p>
+
+          <div class="wizard-nav">
+            <button type="button" class="btn btn-secondary" id="back-to-step-2">Back</button>
+            <button type="button" class="btn" id="confirm-booking">Confirm booking</button>
+          </div>
+        </section>
+      </form>
+
+      <!-- Success state: replaces the wizard entirely.
+           aria-live="polite" announces the confirmation, and the
+           reference number is in text so it can be written down. -->
+      <div class="notice notice-success" id="booking-success" aria-live="polite" hidden>
+        <h2>Your booking request has been received</h2>
+        <p>Thank you. Your demonstration booking reference is <strong id="booking-reference"></strong>.</p>
+        <p id="success-summary"></p>
+        <p>This is a demonstration only — no real booking was made and nothing was sent anywhere.</p>
+        <p class="card-actions">
+          <a class="btn" href="index.html">Back to Home</a>
+          <button type="button" class="btn btn-secondary" id="print-booking">Print or save confirmation</button>
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p><strong>Community Wellbeing Hub</strong> — local support in Bristol and Bath.</p>
+      <p>Every service listed here is a real local organisation. Phone numbers and opening times are theirs — contact them directly.</p>
+      <p><a href="contact.html">Contact us</a> · <a href="services.html">Find a service</a> · <a href="events.html">Events</a></p>
+      <p class="small">Student project — Coventry University, module 505IT</p>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

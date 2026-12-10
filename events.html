@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Events and activities — Community Wellbeing Hub</title>
+  <meta name="description" content="Events and activities in Bristol and Bath: peer support groups, wellbeing walks, social groups and drop-ins from real local organisations.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b4f42'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Arial,sans-serif' font-size='16' font-weight='bold' fill='white'%3EC%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="site-logo" href="index.html">Community Wellbeing Hub</a>
+      <a class="btn-support" href="contact.html">Get support</a>
+      <button type="button" class="menu-button" id="menu-button" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+      <nav class="primary-nav" id="primary-nav" aria-label="Primary" hidden>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="events.html" aria-current="page">Events</a></li>
+          <li><a href="booking.html">Book a place</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="news.html">News</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <h1>Events and activities</h1>
+      <p class="lead">Groups and activities in Bristol and Bath, run by real local organisations. Most are free. Upcoming events are listed in date order, soonest first, followed by recent past events.</p>
+
+      <!-- Quick filters as toggle buttons.
+           WHY only three choices (cognitive load): "All / This week /
+           Online only" covers the two questions users actually ask —
+           "what is on soon?" and "can I join from home?" — without a
+           complex calendar. aria-pressed announces the active filter.
+           "This week" means 7–13 December 2026; the page says so, so
+           the filter is predictable rather than mysterious. -->
+      <div class="card" role="group" aria-label="Filter events">
+        <p><strong>Show:</strong></p>
+        <p class="card-actions">
+          <button type="button" class="btn btn-secondary filter-toggle" data-event-filter="all" aria-pressed="true">All events</button>
+          <button type="button" class="btn btn-secondary filter-toggle" data-event-filter="this-week" aria-pressed="false">This week</button>
+          <button type="button" class="btn btn-secondary filter-toggle" data-event-filter="online" aria-pressed="false">Online only</button>
+        </p>
+        <p class="small">“This week” means 7–13 December 2026.</p>
+        <p class="results-count" id="event-count" aria-live="polite">Showing 8 of 8 events</p>
+      </div>
+
+      <!-- data-date / data-channel are what the JavaScript filters on.
+           Cards are written out in the HTML (not generated) so the list
+           is readable even if JavaScript is unavailable. -->
+      <ul class="card-grid" id="event-list" aria-label="Events">
+        <li class="card" id="event-e1" data-date="2026-12-07" data-channel="in-person">
+          <h2>Age UK Bath Social Group</h2>
+          <p class="meta">Mon 7 Dec 2026 · 10:00am–2:00pm · St Michaels Centre, Bath</p>
+          <p><span class="tag">In person</span> <span class="tag">Booking needed</span></p>
+          <p>Weekly social group for older people — lunch, activities and good company. Free taster session.</p>
+          <p><a class="btn btn-small" href="booking.html?event=e1">Book a place</a></p>
+        </li>
+        <li class="card" id="event-e2" data-date="2026-12-07" data-channel="online">
+          <h2>Changes Bristol Online Peer Support</h2>
+          <p class="meta">Mon 7 Dec 2026 · 3:00–5:00pm · Online</p>
+          <p><span class="tag">Online</span> <span class="tag">Drop in</span></p>
+          <p>Weekly peer support meeting, online. Free — no referral needed, just turn up. For adults 18 and over.</p>
+          <!-- Drop-in event: deliberately NO link. WHY (honesty / error
+               prevention): a "Book" button here would promise a booking
+               that does not exist. Plain text says what to do instead. -->
+          <p><strong>Drop in — no booking needed</strong></p>
+        </li>
+        <li class="card" id="event-e3" data-date="2026-12-08" data-channel="in-person">
+          <h2>St George Park Stroll</h2>
+          <p class="meta">Tue 8 Dec 2026 · 10:30am · Beehive Centre, St George, Bristol</p>
+          <p><span class="tag">In person</span> <span class="tag">Drop in</span></p>
+          <p>A short, gentle 30-minute stroll in St George Park — easy ground, steady pace, all welcome. Free, just turn up.</p>
+          <p><strong>Drop in — no booking needed</strong></p>
+        </li>
+        <li class="card" id="event-e4" data-date="2026-12-08" data-channel="in-person">
+          <h2>Bath Mind Badminton and Table Tennis</h2>
+          <p class="meta">Tue 8 Dec 2026 · 1:30–3:00pm · Bath Leisure Centre</p>
+          <p><span class="tag">In person</span> <span class="tag">Booking needed</span></p>
+          <p>Weekly badminton and table tennis. £3 a session — contact Bath Mind on 01225 316199 first to join.</p>
+          <p><a class="btn btn-small" href="booking.html?event=e2">Book a place</a></p>
+        </li>
+        <li class="card" id="event-e5" data-date="2026-12-10" data-channel="online">
+          <h2>Changes Bristol Online Peer Support</h2>
+          <p class="meta">Thu 10 Dec 2026 · 11:00am–1:00pm · Online</p>
+          <p><span class="tag">Online</span> <span class="tag">Drop in</span></p>
+          <p>Weekly peer support meeting, online. Free — no referral needed, just turn up. For adults 18 and over.</p>
+          <p><strong>Drop in — no booking needed</strong></p>
+        </li>
+        <li class="card" id="event-e6" data-date="2026-12-14" data-channel="in-person">
+          <h2>Changes Bristol Peer Support — Ashton Vale</h2>
+          <p class="meta">Mon 14 Dec 2026 · 1:00–3:00pm · Ashton Vale Community Centre, Risdale Road, Bristol BS3 2QY</p>
+          <p><span class="tag">In person</span> <span class="tag">Drop in</span></p>
+          <p>Weekly peer support meeting in Ashton Vale. Free — no referral needed, just turn up. For adults 18 and over.</p>
+          <p><strong>Drop in — no booking needed</strong></p>
+        </li>
+        <li class="card" id="event-e7" data-date="2026-12-17" data-channel="in-person">
+          <h2>Bathscape Wellbeing Walk with Bath Mind</h2>
+          <p class="meta">Thu 17 Dec 2026 · 11:00am–12:00pm · Monksdale Road Allotments, Bath BA2 2JD</p>
+          <p><span class="tag">In person</span> <span class="tag">Drop in</span></p>
+          <p>A gentle weekly walk through Bath’s green spaces, with Bath Mind. Meet in the allotment car park, ready to go at 11am. Free.</p>
+          <p><strong>Drop in — no booking needed</strong></p>
+        </li>
+        <li class="card" id="event-e8" data-date="2026-12-01" data-channel="in-person">
+          <h2>St George Park Stroll</h2>
+          <p class="meta">Tue 1 Dec 2026 · 10:30am · Beehive Centre, St George, Bristol</p>
+          <p><span class="tag">In person</span> <span class="tag">Past event</span></p>
+          <p>A short, gentle 30-minute stroll in St George Park — easy ground, steady pace, all welcome.</p>
+          <!-- Past event: the button is disabled AND labelled in words.
+               WHY: a live link to a past event would be a dead end;
+               a disabled button with "This event has passed" in text
+               explains the state without relying on greyed-out colour. -->
+          <p><strong>This event has passed.</strong></p>
+          <p><button type="button" class="btn btn-small" disabled>Book a place</button></p>
+        </li>
+      </ul>
+
+      <div class="card empty-state" id="no-events" hidden>
+        <h2>No events match this filter.</h2>
+        <p>Try a different filter, or show all events again.</p>
+        <p><button type="button" class="btn" id="reset-events">Show all events</button></p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p><strong>Community Wellbeing Hub</strong> — local support in Bristol and Bath.</p>
+      <p>Every service listed here is a real local organisation. Phone numbers and opening times are theirs — contact them directly.</p>
+      <p><a href="contact.html">Contact us</a> · <a href="services.html">Find a service</a> · <a href="events.html">Events</a></p>
+      <p class="small">Student project — Coventry University, module 505IT</p>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

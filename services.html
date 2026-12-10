@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Find a service — Community Wellbeing Hub</title>
+  <meta name="description" content="Find a free wellbeing service in Bristol and Bath. Filter by need, by how you want to meet, and by place — or save services for later.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b4f42'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Arial,sans-serif' font-size='16' font-weight='bold' fill='white'%3EC%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="site-logo" href="index.html">Community Wellbeing Hub</a>
+      <a class="btn-support" href="contact.html">Get support</a>
+      <button type="button" class="menu-button" id="menu-button" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+      <nav class="primary-nav" id="primary-nav" aria-label="Primary" hidden>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="services.html" aria-current="page">Services</a></li>
+          <li><a href="events.html">Events</a></li>
+          <li><a href="booking.html">Book a place</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="news.html">News</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <h1>Find a service</h1>
+      <p class="lead">Real local services in Bristol and Bath. Most are free, and any charge is shown on the service itself. Use the filters below to narrow the list, or browse everything. You can save services for later — no account needed.</p>
+
+      <noscript>
+        <p class="notice"><strong>Filtering and saving services require JavaScript</strong>, but all 12 real local services are listed below with direct phone numbers and website links. For help choosing by phone, call Citizens Advice Bath &amp; North East Somerset on <a href="tel:+448082787897">0808 278 7897</a> (freephone), Monday to Friday, 9:30am to 2:30pm.</p>
+      </noscript>
+
+      <!-- Filters.
+           WHY filters as a labelled form (recognition over recall):
+           choosing from a short list is easier than remembering and
+           typing the right service name. The "Show saved only"
+           checkbox is Sarah's shortcut; it never blocks Ahmed's
+           default route, which is simply to browse the full list. -->
+      <form class="filters" id="service-filters" aria-label="Filter services">
+        <div class="filter-row four-col">
+          <div class="field">
+            <label for="filter-search">Search services</label>
+            <input type="search" id="filter-search" name="q" placeholder="For example, anxiety">
+          </div>
+          <div class="field">
+            <label for="filter-need">I need help with</label>
+            <select id="filter-need" name="need">
+              <option value="all">All needs</option>
+              <option value="mental-health">Mental health</option>
+              <option value="physical-activity">Physical activity</option>
+              <option value="family">Family support</option>
+              <option value="money">Money and benefits</option>
+              <option value="older-people">Older people</option>
+              <option value="young-people">Young people</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="filter-how">How to meet</label>
+            <select id="filter-how" name="how">
+              <option value="all">Any way</option>
+              <option value="in-person">In person</option>
+              <option value="phone">By phone</option>
+              <option value="online">Online</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="filter-where">Where</label>
+            <select id="filter-where" name="where">
+              <option value="all">All places</option>
+              <option value="Bristol">Bristol</option>
+              <option value="Bath">Bath</option>
+            </select>
+          </div>
+        </div>
+        <div class="saved-controls">
+          <div class="checkbox-row">
+            <input type="checkbox" id="filter-saved-only" name="saved-only">
+            <label for="filter-saved-only">Show saved only</label>
+          </div>
+          <button type="button" class="btn btn-secondary btn-small" id="clear-saved" hidden>Clear saved services</button>
+        </div>
+        <p class="small privacy-note">Saved services stay in this browser only (no account needed). Do not save sensitive services on a shared phone or computer.</p>
+      </form>
+
+      <!-- Results count: aria-live="polite" so screen-reader users hear
+           the count change as they filter; the same words are visible
+           to everyone (status in text, never colour alone). -->
+      <p class="results-count" id="results-count" aria-live="polite">Showing 12 of 12 services</p>
+
+      <!-- Static HTML fallback of all 12 real services so the directory
+           remains readable and usable even without JavaScript. When JS
+           loads, js/app.js enhances the list with live filtering,
+           Save-for-later buttons, and booking links. -->
+      <ul class="card-grid" id="service-list" aria-label="Services">
+        <li class="card">
+          <h2>Bath Mind Counselling</h2>
+          <p><span class="tag">Mental health</span> <span class="tag">Bath</span></p>
+          <p class="meta">In person and by phone · Bath</p>
+          <p>One-to-one counselling for adults aged 16 and over in Bath and North East Somerset — a safe space to talk through stress, anxiety, low mood and more.</p>
+          <p><strong>Good to know:</strong> £10–£50 a week, depending on income. Waiting list of up to 3 months.</p>
+          <div class="card-actions">
+            <a class="btn btn-secondary btn-small" href="tel:+441225316199">Call 01225 316199</a>
+            <a class="btn btn-secondary btn-small" href="https://www.bathmind.org.uk/">Visit website</a>
+          </div>
+        </li>
+        <li class="card">
+          <h2>Changes Bristol Peer Support Group</h2>
+          <p><span class="tag">Mental health</span> <span class="tag">Bristol</span></p>
+          <p class="meta">In person and online · Bristol</p>
+          <p>Weekly peer support meetings for adults living with mental distress — run by people with lived experience, across Bristol and online.</p>
+          <p><strong>Good to know:</strong> Free. No referral needed — just turn up.</p>
+          <div class="card-actions">
+            <a class="btn btn-secondary btn-small" href="tel:+441179411123">Call 0117 941 1123</a>
+            <a class="btn btn-secondary btn-small" href="https://changesbristol.org.uk/support/support-groups/">Visit website</a>
+          </div>
+        </li>
+        <li class="card">
+          <h2>NHS Bath and North East Somerset Talking Therapies</h2>
+          <p><span class="tag">Mental health</span> <span class="tag">Bath</span></p>
+          <p class="meta">By phone and online · Bath</p>
+          <p>Free NHS talking therapies for stress, anxiety, low mood and depression — one-to-one therapy and online or in-person courses.</p>
+          <p><strong>Good to know:</strong> Free. Self-refer by phone or online — no GP referral needed. For adults aged 16 and over with a GP in Bath and North East Somerset.</p>
+          <div class="card-actions">
+            <a class="btn btn-secondary btn-small" href="tel:+441225675150">Call 01225 675150</a>
+            <a class="btn btn-secondary btn-small" href="https://www.awp.nhs.uk/our-services/talking-therapies">Visit website</a>
+          </div>
+        </li>
+        <li class="card">
+          <h2>Ramblers Wellbeing Walks Bristol</h2>
+          <p><span class="tag">Physical activity</span> <span class="tag">Bristol</span></p>
+          <p class="meta">In person · Bristol</p>
+          <p>Short, gentle group walks in Bristol — easy ground, taken at a steady pace. The St George Park Stroll meets every Tuesday at 10:30am.</p>
+          <p><strong>Good to know:</strong> Free. Just turn up. Newcomers are welcome — your first three walks are free.</p>
+          <div class="card-actions">
+            <a class="btn btn-secondary btn-small" href="https://www.troopers-hill.org.uk">Visit website</a>
+          </div>
+        </li>
+        <li class="card">
+          <h2>Well Bath Yoga</h2>
+          <p><span class="tag">Physical activity</span> <span class="tag">Bath</span></p>
+          <p class="meta">In person · Bath</p>
+          <p>Small-group yoga in the Charlcombe valley above Bath — gentle to strong classes, plus breathwork and Pilates.</p>
+          <p><strong>Good to know:</strong> See the website for class times and prices. Open daily 9am–9pm.</p>
+          <div class="card-actions">
+            <a class="btn btn-secondary btn-small" href="tel:+447986380327">Call 07986 380327</a>
+            <a class="btn btn-secondary btn-small" href="https://wellbath.co.uk/">Visit website</a>
+          </div>
+        </li>
+        <li class="card">
+          <h2>Best Start Family Hubs (Bath)</h2>
+          <p><span class="tag">Family support</span> <span class="tag">Bath</span></p>
+          <p class="meta">In person and by phone · Bath</p>
+          <p>Family support for families with young children — home visits or at a Family Hub, plus weekly groups and parenting courses.</p>
+          <p><strong>Good to know:</strong> Free. For families with children under 5 (under 10 for some groups). Hubs open Monday to Friday.</p>
+          <div class="card-actions">
+            <a class="btn btn-secondary btn-small" href="tel:+441225396000">Call 01225 396000</a>
+            <a class="btn btn-secondary btn-small" href="https://www.bathnes.gov.uk/best-start-early-help-service">Visit website</a>
+          </div>
+        </li>
+        <li class="card">
+          <h2>Bath and Bristol Parenting Hub</h2>
+          <p><span class="tag">Family support</span> <span class="tag">Bristol and Bath</span></p>
+          <p class="meta">Online and in person · Bristol and Bath</p>
+          <p>Triple P and other parenting courses for parents of children aged 3 to 19 — one-to-one and small-group, online and face to face in Bath and Bristol.</p>
+          <p><strong>Good to know:</strong> One-to-one sessions available online now. No group courses are scheduled at the moment — get in touch for the next dates.</p>
+          <div class="card-actions">
+            <a class="btn btn-secondary btn-small" href="tel:+447779086892">Call 07779 086892</a>
+            <a class="btn btn-secondary btn-small" href="https://parentinghub.co.uk/">Visit website</a>
+          </div>
+        </li>
+        <li class="card">
+          <h2>Talking Money</h2>
+          <p><span class="tag">Money and benefits</span> <span class="tag">Bristol</span> <span class="tag">Interpreters available</span></p>
+          <p class="meta">By phone · Bristol</p>
+          <p>Free, independent money advice in Bristol — help with debt, bills and benefits.</p>
+          <p><strong>Good to know:</strong> Free. Advice line open Tuesdays 10am–12pm. Free interpreting service.</p>
+          <div class="card-actions">
+            <a class="btn btn-secondary btn-small" href="tel:+448001214511">Call 0800 121 4511</a>
+            <a class="btn btn-secondary btn-small" href="https://www.talkingmoney.org.uk/">Visit website</a>
+          </div>
+        </li>
+        <li class="card">
+          <h2>Citizens Advice Bath &amp; North East Somerset</h2>
+          <p><span class="tag">Money and benefits</span> <span class="tag">Bath</span> <span class="tag">BSL interpreters available</span></p>
+          <p class="meta">In person and by phone · Bath</p>
+          <p>Free, independent and impartial advice on benefits, debt, housing, employment and more.</p>
+          <p><strong>Good to know:</strong> Free. Drop in at Manvers Street, Bath, Mon and Fri 9:30am–2pm (Wednesdays currently closed). Advice line Mon–Fri 9:30am–2:30pm.</p>
+          <div class="card-actions">
+            <a class="btn btn-secondary btn-small" href="tel:+448082787897">Call 0808 278 7897</a>
+            <a class="btn btn-secondary btn-small" href="https://www.citizensadvicebanes.org.uk/">Visit website</a>
+          </div>
+        </li>
+        <li class="card">
+          <h2>Age UK Bath Social Groups</h2>
+          <p><span class="tag">Older people</span> <span class="tag">Bath</span></p>
+          <p class="meta">In person · Bath</p>
+          <p>Weekly social groups for older people in Bath, Keynsham and Midsomer Norton — crafts, singing, exercise, quizzes and entertainment, with transport and lunch.</p>
+          <p><strong>Good to know:</strong> £52 a session, including transport and a two-course lunch. Free taster session — ask about a reduced rate.</p>
+          <div class="card-actions">
+            <a class="btn btn-secondary btn-small" href="tel:+441225466135">Call 01225 466135</a>
+            <a class="btn btn-secondary btn-small" href="https://www.ageuk.org.uk/bathandnortheastsomerset">Visit website</a>
+          </div>
+        </li>
+        <li class="card">
+          <h2>Off the Record Bristol</h2>
+          <p><span class="tag">Young people</span> <span class="tag">Bristol</span></p>
+          <p class="meta">In person and online · Bristol</p>
+          <p>Free mental health support for young people aged 11 to 25 in Bristol and South Gloucestershire — counselling, groups, drop-in Hubs and workshops.</p>
+          <p><strong>Good to know:</strong> Free. Self-referral — sign up on the website or come to a drop-in Hub. Enquiry line Mon–Fri 2–5pm.</p>
+          <div class="card-actions">
+            <a class="btn btn-secondary btn-small" href="tel:+448088089120">Call 0808 808 9120</a>
+            <a class="btn btn-secondary btn-small" href="https://www.otrbristol.org.uk/">Visit website</a>
+          </div>
+        </li>
+        <li class="card">
+          <h2>Bath Carers' Centre (Young Carers)</h2>
+          <p><span class="tag">Young people</span> <span class="tag">Bath</span></p>
+          <p class="meta">By phone and in person · Bath</p>
+          <p>Free support for young carers aged 5 and over — someone to talk to, free activities and time out, and help at school and at home.</p>
+          <p><strong>Good to know:</strong> Free. Call the freephone support line Mon–Fri 9am–1pm.</p>
+          <div class="card-actions">
+            <a class="btn btn-secondary btn-small" href="tel:+448000388885">Call 0800 0388 885</a>
+            <a class="btn btn-secondary btn-small" href="https://www.banescarerscentre.org.uk">Visit website</a>
+          </div>
+        </li>
+      </ul>
+
+      <!-- Empty state, hidden until the filters match nothing.
+           WHY a helpful empty state (Nielsen — error recovery): a blank
+           list looks broken. This says what happened and offers the
+           one action that fixes it. -->
+      <div class="card empty-state" id="no-services" hidden>
+        <h2>No services match those filters.</h2>
+        <p id="no-services-text">Try a different word, or clear the filters to see all 12 services again.</p>
+        <p><button type="button" class="btn" id="clear-filters">Clear all filters</button></p>
+      </div>
+
+      <p class="small">Not sure where to start? Call Citizens Advice Bath &amp; North East Somerset on <a href="tel:+448082787897">0808 278 7897</a> (freephone), Monday to Friday, 9:30am to 2:30pm, and they will help you find the right service.</p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p><strong>Community Wellbeing Hub</strong> — local support in Bristol and Bath.</p>
+      <p>Every service listed here is a real local organisation. Phone numbers and opening times are theirs — contact them directly.</p>
+      <p><a href="contact.html">Contact us</a> · <a href="services.html">Find a service</a> · <a href="events.html">Events</a></p>
+      <p class="small">Student project — Coventry University, module 505IT</p>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>News and stories — Community Wellbeing Hub</title>
+  <meta name="description" content="News from real local wellbeing services in Bristol and Bath.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b4f42'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Arial,sans-serif' font-size='16' font-weight='bold' fill='white'%3EC%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="site-logo" href="index.html">Community Wellbeing Hub</a>
+      <a class="btn-support" href="contact.html">Get support</a>
+      <button type="button" class="menu-button" id="menu-button" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+      <nav class="primary-nav" id="primary-nav" aria-label="Primary" hidden>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="events.html">Events</a></li>
+          <li><a href="booking.html">Book a place</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="news.html" aria-current="page">News</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <h1>News and stories</h1>
+      <p class="lead">News from the real local services listed in our directory — announcements, changes and appeals.</p>
+
+      <!-- WHY progressive disclosure: three stories first, each with its
+           full text hidden behind a labelled "Read more" button
+           (aria-expanded), then a deliberate "Load more" for the rest.
+           No endless scroll, and the reader chooses how much to read.
+           Topic toggles let visitors jump straight to one area. -->
+      <div class="card" role="group" aria-label="Filter news by topic">
+        <p><strong>Topic:</strong></p>
+        <p class="card-actions">
+          <button type="button" class="btn btn-secondary btn-small filter-toggle" data-news-filter="all" aria-pressed="true">All stories</button>
+          <button type="button" class="btn btn-secondary btn-small filter-toggle" data-news-filter="Services" aria-pressed="false">Services</button>
+          <button type="button" class="btn btn-secondary btn-small filter-toggle" data-news-filter="Events" aria-pressed="false">Events</button>
+          <button type="button" class="btn btn-secondary btn-small filter-toggle" data-news-filter="Community" aria-pressed="false">Community</button>
+        </p>
+        <p class="results-count" id="news-status" aria-live="polite">Showing 3 of 6 stories</p>
+      </div>
+
+      <ul class="card-grid" id="news-list" aria-label="News and stories">
+        <li class="card" id="story-n1" data-category="Services">
+          <p><span class="tag">Services</span></p>
+          <h2>Bath Mind’s Big Give Christmas Challenge</h2>
+          <p class="meta">3 Dec 2026</p>
+          <p>Donations to Bath Mind’s counselling service are doubled from 1 to 8 December.</p>
+          <div class="news-body" id="news-body-n1" hidden>
+            <p>Bath Mind is taking part in the Big Give Christmas Challenge from 1 to 8 December 2026. Every donation to its counselling service is doubled, match-funded by Contracts Advance.</p>
+            <p>Bath Mind’s counselling offers one-to-one talking support for adults in Bath and North East Somerset. A contribution of £10 to £50 a week is asked, depending on income, and there is a waiting list of up to three months. To give, search for “Bath Mind Big Give”.</p>
+          </div>
+          <p><button type="button" class="btn btn-secondary btn-small read-more-btn" aria-expanded="false" aria-controls="news-body-n1">Read more</button></p>
+        </li>
+
+        <li class="card" id="story-n2" data-category="Community">
+          <p><span class="tag">Community</span></p>
+          <h2>Off the Record Bristol’s Christmas appeal</h2>
+          <p class="meta">1 Dec 2026</p>
+          <p>Every donation to Off the Record Bristol this Christmas comes with a personalised gift certificate.</p>
+          <div class="news-body" id="news-body-n2" hidden>
+            <p>Off the Record Bristol (OTR) has launched its Christmas appeal. Every donation comes with a personalised printable gift certificate — for example, £20 provides art materials for Freedom, OTR’s group for LGBTQ+ young people.</p>
+            <p>OTR provides free mental health support for young people aged 11 to 25 in Bristol and South Gloucestershire — counselling, groups, drop-in Hubs and workshops. Call free on 0808 808 9120, Monday to Friday, 2–5pm.</p>
+          </div>
+          <p><button type="button" class="btn btn-secondary btn-small read-more-btn" aria-expanded="false" aria-controls="news-body-n2">Read more</button></p>
+        </li>
+
+        <li class="card" id="story-n3" data-category="Events">
+          <p><span class="tag">Events</span></p>
+          <h2>Oasis Bath launches new advice cafés</h2>
+          <p class="meta">29 Oct 2026</p>
+          <p>Monthly advice cafés bring local support organisations together at Oasis Church Bath.</p>
+          <div class="news-body" id="news-body-n3" hidden>
+            <p>Oasis Bath is launching monthly Advice Cafés, bringing local support organisations together in one place. The cafés began at Oasis Church Bath in the city centre in November 2026, and start in Southdown in January 2027.</p>
+            <p>The first cafés were on Thursday 12 November and Thursday 3 December, 1pm to 3pm, at Oasis Church Bath, Fountain Buildings, The Paragon, Bath BA1 5DU. They are open to everyone — drop in without an appointment to speak with advisers about finances, employment, energy costs, housing, wellbeing and caring. See oasisbath.org/advicecafes for dates.</p>
+          </div>
+          <p><button type="button" class="btn btn-secondary btn-small read-more-btn" aria-expanded="false" aria-controls="news-body-n3">Read more</button></p>
+        </li>
+
+        <li class="card news-extra" id="story-n4" data-category="Services" hidden>
+          <p><span class="tag">Services</span></p>
+          <h2>Citizens Advice Bath drop-in closed on Wednesdays</h2>
+          <p class="meta">14 Sep 2026</p>
+          <p>The Manvers Street drop-in in Bath is now open on Mondays and Fridays only.</p>
+          <div class="news-body" id="news-body-n4" hidden>
+            <p>Due to staff shortages, the Citizens Advice drop-in at Manvers Street, Bath, is no longer available on Wednesdays. From 7 October 2026 it is open on Mondays and Fridays, 9:30am to 2pm.</p>
+            <p>On Wednesdays, use the freephone advice line on 0808 278 7897, or the drop-in at The Hollies in Midsomer Norton.</p>
+          </div>
+          <p><button type="button" class="btn btn-secondary btn-small read-more-btn" aria-expanded="false" aria-controls="news-body-n4">Read more</button></p>
+        </li>
+
+        <li class="card news-extra" id="story-n5" data-category="Services" hidden>
+          <p><span class="tag">Services</span></p>
+          <h2>The law around renting homes is changing</h2>
+          <p class="meta">30 Apr 2026</p>
+          <p>Citizens Advice Bath &amp; North East Somerset explains what the new renting rules mean for tenants.</p>
+          <div class="news-body" id="news-body-n5" hidden>
+            <p>From 1 May 2026, the law around renting homes changes. Citizens Advice Bath &amp; North East Somerset explains what the changes mean for tenants.</p>
+            <p>If you rent your home and want to know how the new rules affect you, call the freephone advice line on 0808 278 7897, Monday to Friday, 9:30am to 2:30pm.</p>
+          </div>
+          <p><button type="button" class="btn btn-secondary btn-small read-more-btn" aria-expanded="false" aria-controls="news-body-n5">Read more</button></p>
+        </li>
+
+        <li class="card news-extra" id="story-n6" data-category="Services" hidden>
+          <p><span class="tag">Services</span></p>
+          <h2>Bath Mind’s evening support moves to Beauford House</h2>
+          <p class="meta">3 Nov 2024</p>
+          <p>Breathing Space and the Access Community Mental Health team moved to 8–9 Princes Street, Bath.</p>
+          <div class="news-body" id="news-body-n6" hidden>
+            <p>Bath Mind’s evening crisis support service, Breathing Space, and the Access Community Mental Health team moved to Beauford House, 8–9 Princes Street, Bath, on Monday 4 November 2024.</p>
+            <p>Breathing Space offers evening face-to-face and telephone support — call free on 0808 175 1369. Bath Mind’s registered office remains at 10 Westgate Street, Bath BA1 1EQ.</p>
+          </div>
+          <p><button type="button" class="btn btn-secondary btn-small read-more-btn" aria-expanded="false" aria-controls="news-body-n6">Read more</button></p>
+        </li>
+      </ul>
+
+      <p><button type="button" class="btn" id="load-more-news">Load more stories</button></p>
+
+      <section aria-labelledby="success-stories-heading">
+        <h2 id="success-stories-heading">Community success stories</h2>
+        <p class="lead">Real published stories from local people supported by organisations in our directory.</p>
+        <ul class="card-grid">
+          <li class="card">
+            <p><span class="tag">Success story</span> <span class="tag">Changes Bristol</span></p>
+            <h3>Jess’s story: finding welcome without judgement</h3>
+            <p>“I remember a feeling of relief and compassion washing over me whilst listening to people sharing their experiences. Finally, I had found somewhere I felt welcome, and could be honest with people about my mental health without any fear of judgement.”</p>
+            <p class="small">Published by Changes Bristol — Jess later became a peer support facilitator and Trustee. <a href="services.html?need=mental-health">Explore Bristol mental health support</a></p>
+          </li>
+          <li class="card">
+            <p><span class="tag">Success story</span> <span class="tag">Bath Mind</span></p>
+            <h3>Kat’s story: a warm, safe space to be heard</h3>
+            <p>“I see it as a warm and welcoming space where people feel safe. Staff and volunteers know how to offer positive support and take time to listen to the stories people bring… You need gentleness, but also a light touch.”</p>
+            <p class="small">Published by Bath Mind (Hopespace volunteer &amp; lived-experience storyteller). <a href="services.html?q=Bath%20Mind">View Bath Mind services</a></p>
+          </li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p><strong>Community Wellbeing Hub</strong> — local support in Bristol and Bath.</p>
+      <p>Every service listed here is a real local organisation. Phone numbers and opening times are theirs — contact them directly.</p>
+      <p><a href="contact.html">Contact us</a> · <a href="services.html">Find a service</a> · <a href="events.html">Events</a></p>
+      <p class="small">Student project — Coventry University, module 505IT</p>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
